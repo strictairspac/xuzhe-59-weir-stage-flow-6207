@@ -1,0 +1,68 @@
+/* 读尺语音回放面板 */
+.replay-panel { display: grid; gap: 16px; margin-bottom: 20px; }
+.replay-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.replay-intro h2 { margin-bottom: 8px; }
+.replay-strategy { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.replay-strategy strong { color: var(--fg); }
+.replay-settings { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.replay-settings .field small { margin-left: 0; }
+.replay-controls { gap: 10px; }
+.replay-save { font-size: 13px; color: var(--muted); flex: 1 1 220px; min-width: 200px; }
+.replay-save[data-state=saved] { color: var(--good); }
+.replay-save[data-state=error] { color: var(--warn); font-weight: 600; }
+.replay-announce {
+  margin: 0; padding: 10px 14px; min-height: 42px;
+  border-inline-start: 4px solid var(--accent); background: var(--panel-strong);
+  font-size: 14px; color: var(--fg); line-height: 1.6;
+}
+.replay-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; color: var(--muted); }
+.rs-item { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; }
+.rs-item b { font: 600 18px var(--code); color: var(--fg); }
+.rs-heard b { color: var(--good); }
+.rs-late b { color: var(--warn); }
+.rs-missed b { color: var(--warn); }
+.rs-scene { margin-left: auto; font-weight: 600; color: var(--accent); }
+.replay-alerts { display: grid; gap: 6px; }
+.replay-alert { margin: 0; padding: 8px 12px; font-size: 13.5px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--fg); }
+.replay-alert.late { border-inline-start: 4px solid var(--warn); }
+.replay-alert.missed { border-inline-start: 4px solid var(--warn); background: color-mix(in oklch, var(--warn) 9%, var(--panel)); font-weight: 600; }
+.replay-cues { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.replay-cue {
+  border: 1px solid var(--line); background: var(--bg); border-radius: 3px;
+  padding: 10px 14px; display: grid; gap: 6px;
+}
+.replay-cue.is-peak { border-color: color-mix(in oklch, var(--accent) 55%, var(--line)); background: color-mix(in oklch, var(--accent-soft) 55%, var(--bg)); }
+.replay-cue.is-speaking { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.replay-cue.is-speaking .cue-name { color: var(--accent); }
+.replay-cue.is-late:not(.is-missed) { border-inline-start: 4px solid var(--warn); }
+.replay-cue.is-missed { border-inline-start: 4px solid var(--warn); opacity: .92; }
+.replay-cue.is-heard { background: var(--panel); }
+.cue-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cue-time { font: 600 13px var(--code); color: var(--accent); min-width: 64px; }
+.cue-name { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.peak-flag { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--inverse); background: var(--accent); padding: 2px 7px; border-radius: 2px; }
+.cue-stage { font: 600 14px var(--code); font-variant-numeric: tabular-nums; }
+.cue-state { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cue-late-ms, .cue-missed-note, .cue-restart-note { color: var(--warn); font-size: 12px; font-weight: 600; }
+.cue-text { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+.heard-log { border-top: 1px solid var(--line); padding-top: 12px; }
+.heard-log summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; }
+.heard-log .table-scroll { margin-top: 10px; max-height: 280px; overflow: auto; }
+.heard-empty { text-align: center; color: var(--muted); padding: 16px !important; }
+@media (max-width: 980px) {
+  .replay-head { grid-template-columns: 1fr; }
+  .replay-settings { grid-template-columns: 1fr 1fr; }
+  .rs-scene { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  .replay-settings { grid-template-columns: 1fr; }
+  .cue-state { margin-left: 0; width: 100%; }
+  .replay-controls .app-button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .replay-cue.is-speaking { animation: replay-pulse 1.4s ease-in-out infinite; }
+  @keyframes replay-pulse {
+    0%, 100% { box-shadow: 0 0 0 1px var(--accent) inset; }
+    50% { box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 45%, transparent) inset; }
+  }
+}
